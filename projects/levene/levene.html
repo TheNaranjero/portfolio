@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>A Monte Carlo Study of Levene&apos;s Test and Its Variants</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
+				<h1 id="a-monte-carlo-study-of-levenes-test-and-its-variants">A Monte Carlo Study of Levene's Test and Its Variants</h1>
+<p><img src="levene.png" alt="icons for the UNR, Congreso Argentino de Estadistica, Sociedad Argentina de Estadistica"></p>
+<p>My undergraduate thesis in Statistics (Universidad Nacional de Rosario), later expanded into a poster at the VIII Jornadas de Jóvenes Investigadores and then into a talk at the Congreso Argentino de Estadística 2026, delivered by my advisor. Advisors and co-authors: Mg. Javier Bussi and Lic. Tomás Capretto.</p>
+<p>The project uses Monte Carlo simulation to compare many variants of Levene's test, measuring their type I error (false alarms) and power (real differences detected) across many scenarios.</p>
+<p><strong>Main conclusions</strong></p>
+<ul>
+<li>The Brown-Forsythe test (median + ANOVA) and its exact version (median + permutation ANOVA) controlled type I error in a wide range of scenarios, with the best power among the tests that did. They are a safe default for comparing variances.</li>
+<li>Each group needs at least 8 observations.</li>
+<li>To detect a standard deviation twice as large (one group different, four groups, 80% power), about 20 observations per group are enough for normal data, 28 for t, 40 for exponential and 100 for lognormal.</li>
+<li>Instead of the median, the interquartile mean or Tukey's biweight mean gave similar results in my simulations.</li>
+<li>Kruskal-Wallis is not recommended: its false alarms kept growing on skewed data.</li>
+<li>All variants are fragile to outliers beyond about 2% contamination.</li>
+</ul>
+<p><strong>Downloads:</strong> <a href="Tesina_Villarruel.pdf">Full thesis</a> · <a href="poster.pdf">Poster, Jornadas de Jóvenes Investigadores</a> · <a href="SAE2026.pdf">Slides, Congreso Argentino de Estadística 2026</a></p>
+<h2 id="motivation">Motivation</h2>
+<p>Most statisticians know Levene's test, a clever way to turn a test of scale into a test of location. For each observation, subtract the mean of its group and take the absolute value, then run an ANOVA on the result:</p>
+<p>Z<sub>ij</sub> = | X<sub>ij</sub> − M<sub>j</sub> |, where M<sub>j</sub> is the center of group j.</p>
+<p>My research started with a question: why the ANOVA? There are many non-parametric location tests that could do the job. The classic version was motivated by normal data, which leaves non-normal data without justification. Even when the original data is normal, the absolute deviations are skewed, so ANOVA's own assumption fails, especially in small samples where the central limit theorem doesn't help.</p>
+<p>More questions followed. Is comparing 2 groups the same as comparing 20? How does the test respond to outliers? What happens when every group has a different variance? Does the type I error settle as samples grow?</p>
+<h2 id="the-variants">The variants</h2>
+<p><strong>Centers (5):</strong> mean, modified mean, interquartile mean, median, Tukey's biweight mean.</p>
+<p><strong>Tests (12):</strong> ANOVA, permutation ANOVA, ANOVA on logs, ANOVA on square roots, ANOVA with Satterthwaite correction, van der Waerden, Kruskal-Wallis, Mood's median test, Gamma GLM, Winsorized ANOVA, plus the Cucconi and Lepage tests, which test location and scale at once.</p>
+<p><strong>Scenarios</strong></p>
+<ul>
+<li><strong>Distributions:</strong> normal, t (5 df), exponential and lognormal.</li>
+<li><strong>Sample size:</strong> 4 to 1000 per group.</li>
+<li><strong>Number of groups:</strong> 2 to 20.</li>
+<li><strong>Effect size:</strong> a standard deviation 1.25, 1.5, 2, 2.5, 3, 4 or 5 times that of the other groups.</li>
+<li><strong>Pattern of differences:</strong> one group different (1, 1, 1, 2), half and half (1, 1, 2, 2), or all different (1, 1.33, 1.67, 2).</li>
+<li><strong>Outliers:</strong> a normal mixture with standard deviation 1 and extremely heavy tails, with 0% to 5% contamination.</li>
+</ul>
+<p>Each scenario was simulated 1,000 times (10,000 in the main study).</p>
+<h2 id="results">Results</h2>
+<h2 id="results-1">Results</h2>
+<p><strong>How to read the charts.</strong> Type I error is <em>controlled</em> when it falls between 2.5% and 7.5%. Power is <em>adequate</em> at 80% or more. Unless noted, the trends below also held for the t and lognormal distributions and for 8 groups.</p>
+<h3 id="center-measures">Center measures</h3>
+<p><em>Type I error · n = 20 · 4 groups · tests: ANOVA, permutation ANOVA, Kruskal-Wallis</em></p>
+<p><img src="center_measures.png" alt="Type I error of each center measure, by distribution"></p>
+<p>Each dot is one test. For symmetric data (normal), every combination of center and test stays near 5%. For asymmetric data (exponential), only the interquartile mean, the median and Tukey's mean control the error. The same held for sample sizes of 10 and 30 and when I added the other 9 tests.</p>
+<h3 id="tests">Tests</h3>
+<p><em>Type I error · n = 20 · 4 groups · center: median</em></p>
+<p><img src="tests.png" alt="Type I error of each test, by distribution"></p>
+<p>On normal data most tests stay near 5%. On exponential data only ANOVA, permutation ANOVA, Welch ANOVA and ANOVA on square roots control the error.</p>
+<p>While not show in this graph, with 8 or more groups, Welch and square root ANOVA lost type I error control. Based on that and their lack of power I discarded them.</p>
+<h3 id="sample-size">Sample size</h3>
+<p><em>Type I error · 4 groups · center: median · tests: ANOVA, permutation ANOVA, Kruskal-Wallis</em></p>
+<p><img src="sample_size.png" alt="Type I error by sample size and test"></p>
+<p>From n = 8 per group, the tests control the error no matter the distribution. At n = 4 they are liberal (about 7.5%) on normal data but non-robust on exponential data.</p>
+<p>Also, for exponential data, Kruskal-Wallis error grows with the sample size and levels off near 30% (checked up to n = 1,000).</p>
+<h3 id="number-of-groups">Number of groups</h3>
+<p><em>Type I error · n = 20 · center: median · tests: ANOVA, permutation ANOVA, Kruskal-Wallis</em></p>
+<p><img src="groups.png" alt="Type I error by number of groups and test"></p>
+<p>On normal data the tests become more conservative as groups are added, drifting down to about 2–3% at 20 groups. On exponential data ANOVA and permutation ANOVA stay near 5%, while Kruskal-Wallis climbs to about 30%.</p>
+<h3 id="effect-size">Effect size</h3>
+<p><em>Power · n = 20 · 4 groups · center: median · tests: ANOVA, permutation ANOVA</em></p>
+<p><img src="effect_size.png" alt="Power by ratio of standard deviations"></p>
+<p>One group's standard deviation grows while the other three stay at 1. On normal data, 80% power is reached at a ratio of 2, and nearly 100% at 2.5. On exponential data it takes a ratio of about 3 for 80% and 4 for 100%.</p>
+<h3 id="pattern-of-the-standard-deviations">Pattern of the standard deviations</h3>
+<p><em>Power · n = 20 · 4 and 8 groups · center: median · tests: ANOVA, permutation ANOVA</em></p>
+<p><img src="effect_pattern.png" alt="Power by pattern of standard deviations"></p>
+<p>Three patterns: one group different (2, 1, 1, 1), half and half (2, 2, 1, 1), and all different (1, 1.33, 1.67, 2). Power is highest when the standard deviations sit at the two extremes and no intermediate values appear, and highest of all for half and half. The gap grows with more groups. When every group differs, power is lowest. The trend is the same for normal and exponential data, with normal showing more power.</p>
+<h3 id="outliers">Outliers</h3>
+<p><em>Type I error · n = 20 and 30 · 4 groups · center: median · tests: ANOVA, permutation ANOVA</em></p>
+<p><img src="outliers.png" alt="Type I error by percentage of contamination"></p>
+<p>Three groups are standard normal. The fourth is a mixture of normals with standard deviation 1 but increasingly heavy tails as the contamination grows. Since all groups have the same standard deviation, every rejection is a false alarm.</p>
+<p>The tests hold up to about 2% contamination. Beyond that the error climbs, and it climbs faster with larger samples.</p>
+<p><strong>My hypothesis:</strong> these tests don't compare variances, they compare average absolute deviations, and that depends on the shape of the distribution. A heavy-tailed mixture with the same standard deviation has a smaller average absolute deviation, so the tests detect a real difference, and they detect it better with more data. This is consistent with two side experiments: up to 2 outliers are tolerated regardless of size or distribution, and the tests react to groups with different distributions. I plan to explore both directions further.</p>
+
+            
+            
+        </body>
+        </html>
