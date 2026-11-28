@@ -221,9 +221,8 @@ nav {
 
 /* Buttons container */
 .buttons {
-    max-width: 50%;
-    margin-left: 22.5%;
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
     justify-content: center;
     align-content: center;
@@ -298,26 +297,19 @@ section:not(#hero) {
     margin-bottom: 50px;
 }
 
-/*carousel styles */
-.carousel-window {
-    overflow: hidden;
-    width: 1920px;
-    padding-top: 12px;
-    padding-bottom: 12px;
-}
-
-.carousel-container {
-    display: flex;
+/* Project grid: 3 columns on desktop, 2 on tablet, 1 on phones.
+   Adding a card needs no CSS or JS changes. */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 30px;
-    transition: transform 0.5s ease;
-}
-
-.project-carousel {
-    display: flex;
-    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+    text-align: left;
 }
 
 .project-link {
+    display: flex;
     text-decoration: none;
     color: inherit;
 }
@@ -325,9 +317,9 @@ section:not(#hero) {
 
 .project-card {
 
-    width: 420px;
-    
-   flex-shrink: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
     border: 2px solid transparent;
 
     background-color: white;
@@ -367,6 +359,20 @@ section:not(#hero) {
 .card-content {
 
     padding: 25px;
+    flex: 1;
+}
+
+/* "In progress" label on unfinished projects */
+.badge {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background-color: #FFF3D6;
+    border: 1px solid var(--oi-orange);
+    color: #7A5200;
+    font-size: 0.8rem;
+    font-weight: 600;
 }
 
 
@@ -397,54 +403,9 @@ section:not(#hero) {
     font-weight: bold;
 }
 
-/*click the project card*/
-
-
-/* The arrows */
-.arrow {
-
-    width: 50px;
-    height: 50px;
-
-    border: none;
-
-    border-radius: 50%;
-
-    background-color: var(--oi-blue);
-
-    color: white;
-
-    font-size: 1.6rem;
-
-    cursor: pointer;
-
-    box-shadow:
-        0 5px 15px rgba(0,0,0,0.15);
-
-    transition:
-        transform 0.2s,
-        background-color 0.2s;
-}
-
-
-.arrow:hover {
-
-    background-color: var(--oi-orange);
-
-    color: white;
-
-    transform: scale(1.1);
-}
-
-.arrow.disabled {
-    opacity: 0.3;
-    cursor: default;
-    transform: none;
-}
-
 /* Skill section*/
 
-skills {
+#skills {
     background-color: #F5F5F5;
     padding: 80px 10%;
 }
@@ -455,8 +416,10 @@ skills {
 .skills-container {
 
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 50px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px 50px;
+    max-width: 1300px;
+    margin: 0 auto;
 
     align-items: start;
 }
@@ -470,7 +433,7 @@ skills {
 
     font-size: 1.6rem;
 
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 
     text-align: center;
 }
@@ -486,7 +449,7 @@ skills {
 
     gap: 15px;
 
-    margin-bottom: 25px;
+    margin-bottom: 16px;
 }
 
 
@@ -496,8 +459,8 @@ skills {
 
     flex-shrink: 0;
 
-    width: 45px;
-    height: 45px;
+    width: 38px;
+    height: 38px;
 }
 
 
@@ -980,24 +943,110 @@ skills {
 
 
 
-/* CORRECTION FOR PHONES */
+/* TABLETS */
+@media (max-width: 900px) {
 
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 1rem; }
+
+
+    .philosophy-container { grid-template-columns: 1fr; }
+
+    #hero { height: auto; padding-top: 7rem; padding-bottom: 3rem; }
+    .hero-content { width: 100%; margin-left: 0; }
+    .hero-content h1 { padding-top: 0; font-size: 3rem; }
+}
+
+
+/* PHONES */
+@media (max-width: 599px) {
+
+    /* The nav links scroll sideways instead of disappearing */
+    nav { padding: 0.5rem 1rem; gap: 1rem; }
+    .logo { font-size: 1.5rem; }
+    .nav-links {
+        overflow-x: auto;
+        gap: 1.2rem;
+        scrollbar-width: none;
+    }
+    .nav-links a { font-size: 0.95rem; }
+
+    section:not(#hero) { padding: 40px 6%; }
+    .section-title { font-size: 2rem; margin-bottom: 30px; }
+
+    .hero-content h1 { font-size: 2.4rem; }
+    .hero-content h2 { font-size: 1.4rem; }
+    .hero-content p { font-size: 1.05rem; }
+    .button { padding: 0.8rem 1.2rem; }
+
+    .project-grid { grid-template-columns: 1fr; }
+
+    .chapter-icon { width: 50px; height: 50px; min-width: 50px; }
+    .chapter-icon img { width: 28px; height: 28px; }
+    .journey-timeline::before { left: 23px; }
+    .journey-chapter { gap: 15px; }
+    .chapter-content { padding: 18px; }
+
+    .contact-links { gap: 1.5rem; }
+    .contact-links a { font-size: 1.3rem; }
+}
+
+/* Respect people who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
+
+
+/* ============================= */
+/*   Journey: collapsed years     */
+/* ============================= */
+
+.journey-earlier summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-block;
+    margin: 0 0 40px 100px;
+    padding: 0.7rem 1.5rem;
+    border: 2px solid var(--oi-blue);
+    border-radius: 999px;
+    background-color: white;
+    color: var(--oi-blue);
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+}
+
+.journey-earlier summary::-webkit-details-marker { display: none; }
+
+.journey-earlier summary:hover {
+    border-color: var(--oi-orange);
+    color: var(--oi-orange);
+}
+
+.journey-earlier[open] summary { display: none; }
+
+.journey-earlier:not([open]) { margin-bottom: 40px; }
+
+.journey-earlier summary:focus-visible,
+.button:focus-visible,
+.nav-links a:focus-visible,
+.project-link:focus-visible,
+.contact-links a:focus-visible {
+    outline: 3px solid var(--oi-orange);
+    outline-offset: 3px;
+}
+
+/* Contact */
+
+.contact-intro {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #555;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
 
 @media (max-width: 599px) {
-    /* HEADER */
-    /* Hide links */
-
-    header{
-        left: 50%;
-        transform: translateX(-50%);
-        width: 90%;
-    }
-    .nav-links {
-        display: none;
-    }
-
-    /* Show hamburger */
-    .hamburger {
-        display: block;
-    }
+    .journey-earlier summary { margin-left: 65px; }
 }
