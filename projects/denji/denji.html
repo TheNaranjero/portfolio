@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>denji</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="denji_files/libs/clipboard/clipboard.min.js"></script>
+<script src="denji_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="denji_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="denji_files/libs/quarto-html/popper.min.js"></script>
+<script src="denji_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="denji_files/libs/quarto-html/anchor.min.js"></script>
+<link href="denji_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="denji_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="denji_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="denji_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="denji_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="denji-energy-advisor-a-household-energy-efficiency-score" class="level1">
+<h1>Denji Energy Advisor: A Household Energy Efficiency Score</h1>
+<blockquote class="blockquote">
+<p>Team project (No Country work simulation, <em>EnergiAI</em> hackathon). My role: <strong>data science</strong>. I built the efficiency KPI and the statistical models behind it, from sourcing the data to selecting the final models.</p>
+</blockquote>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="output.png" class="img-fluid figure-img"></p>
+<figcaption>The app showing a household’s efficiency score</figcaption>
+</figure>
+</div>
+<p><strong>Repository:</strong> <a href="https://github.com/TheNaranjero/denj-energy-advisor">TheNaranjero/denj-energy-advisor</a> (fork of the team repo, with instructions to run the app with Docker)</p>
+<hr>
+<section id="the-problem" class="level2">
+<h2 class="anchored" data-anchor-id="the-problem">The problem</h2>
+<p>A high electricity bill doesn’t tell you whether a household is inefficient: a family of five in an extreme climate will use more than a single person in a mild one, and that isn’t waste. The useful question is <strong>how much a household consumes compared with what you would expect from a household like it</strong>.</p>
+<p>That comparison is the basis of the KPI I designed: the <strong>efficiency score</strong>.</p>
+</section>
+<section id="my-contribution" class="level2">
+<h2 class="anchored" data-anchor-id="my-contribution">My contribution</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Area</th>
+<th>What I did</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>🔎</td>
+<td><strong>Data sourcing</strong></td>
+<td>Identified and selected the household surveys for the <strong>US (RECS 2015)</strong> and <strong>Chile (2018)</strong>.</td>
+</tr>
+<tr class="even">
+<td>🧹</td>
+<td><strong>Exploration and cleaning</strong></td>
+<td>Exploratory analysis and cleaning of both datasets, and harmonization of the Chilean variables with the US questionnaire.</td>
+</tr>
+<tr class="odd">
+<td>⚖️</td>
+<td><strong>Model building</strong></td>
+<td>Compared linear regression, random forest and LightGBM with cross-validation, using the surveys’ <strong>expansion factors</strong> as weights so each sample represents its population.</td>
+</tr>
+<tr class="even">
+<td>📈</td>
+<td><strong>Expected-consumption model</strong></td>
+<td>Selected a <strong>weighted log-log regression</strong> for each country, for its interpretability and because it integrates into any codebase without extra packages: the model is just a dictionary of coefficients.</td>
+</tr>
+<tr class="odd">
+<td>🥧</td>
+<td><strong>Consumption breakdown</strong></td>
+<td>Built logit models that estimate each household’s share of consumption across <strong>9 end-use categories</strong>: water heating, air conditioning, space heating, cooking, lighting, laundry, refrigeration, TV and other.</td>
+</tr>
+<tr class="even">
+<td>💡</td>
+<td><strong>Savings potential</strong></td>
+<td>Estimated potential savings from common recommendations and expected savings (for example, setting the AC 2 degrees higher saves about 10% of consumption).</td>
+</tr>
+<tr class="odd">
+<td>🎯</td>
+<td><strong>KPI design</strong></td>
+<td>Designed the <strong>efficiency score</strong>, an original KPI (see below).</td>
+</tr>
+</tbody>
+</table>
+<p>The rest of the team built the web application, the API, the team’s own classifier (trained on synthetic data), the infrastructure and the interface. My models are integrated into the backend and drive the score and letter grade the user sees.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>US</th>
+<th>Chile</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Source</td>
+<td>Residential Energy Consumption Survey, RECS (U.S. EIA, 2015)</td>
+<td><em>Usos de energía de los Hogares</em> (2018)</td>
+</tr>
+<tr class="even">
+<td>Households</td>
+<td>5,686 (response rate ≈ 51%)</td>
+<td>3,500 (response rate &gt; 90%)</td>
+</tr>
+<tr class="odd">
+<td>Variables</td>
+<td>759</td>
+<td>550</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why RECS 2015 and not a newer edition?</strong> The 2024 edition doesn’t yet have complete electricity data, and the 2020 survey period coincides with the COVID-19 pandemic, which may have distorted usual consumption habits.</p>
+<p><strong>Cleaning decisions (US):</strong></p>
+<ul>
+<li>Dropped survey-design variables, imputation flags, fuel-cost estimates and anything a user couldn’t realistically know about their own home.</li>
+<li>Converted multi-category variables to dummies, treated “not applicable” as zero (“doesn’t have it”), and mapped interval variables to numeric values using the interval midpoint.</li>
+<li>Removed constant, near-constant and highly correlated variables.</li>
+<li>Applied a log transform to the response (consumption was right-skewed) and removed 10 extreme low-consumption outliers.</li>
+</ul>
+</section>
+<section id="the-us-model" class="level2">
+<h2 class="anchored" data-anchor-id="the-us-model">The US model</h2>
+<p><strong>Response variable:</strong> annual household electricity consumption (kWh), log scale.</p>
+<p><strong>Explanatory variables (9, deliberately kept simple):</strong></p>
+<ul>
+<li><strong>Household makeup:</strong> number of adults, number of children, number of bedrooms, number of windows.</li>
+<li><strong>Climate:</strong> heating degree days and cooling degree days.</li>
+<li><strong>Equipment:</strong> electric space heating, electric water heating, air conditioning.</li>
+</ul>
+<p><strong>Specification:</strong> weighted log-log regression. For the continuous variables, coefficients read as elasticities: the percentage change in consumption for a one-percent change in each factor.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Factor</th>
+<th>Elasticity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bedrooms</td>
+<td>≈ 0.49</td>
+</tr>
+<tr class="even">
+<td>Adults</td>
+<td>≈ 0.38</td>
+</tr>
+<tr class="odd">
+<td>Windows</td>
+<td>≈ 0.30</td>
+</tr>
+<tr class="even">
+<td>Children</td>
+<td>≈ 0.12</td>
+</tr>
+<tr class="odd">
+<td>Cooling degree days</td>
+<td>≈ 0.10</td>
+</tr>
+<tr class="even">
+<td>Heating degree days</td>
+<td>≈ 0.007</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result:</strong> R² of about 50% (cross-validated, log scale). Category models for the share of consumption have R² between 15% and 68%.</p>
+<section id="why-the-us-r²-is-low-on-purpose" class="level3">
+<h3 class="anchored" data-anchor-id="why-the-us-r²-is-low-on-purpose">Why the US R² is low on purpose</h3>
+<p>A richer model that includes usage habits reaches about 64%, so the US model could have been more accurate. But the goal was different. The model describes <strong>the consumption expected from a household’s structural characteristics</strong>. What remains unexplained, the gap between actual and expected consumption, is precisely the efficiency signal: differences in habits. If the model absorbed the habits, the score would lose the very thing it is meant to measure.</p>
+</section>
+<section id="how-i-chose-it" class="level3">
+<h3 class="anchored" data-anchor-id="how-i-chose-it">How I chose it</h3>
+<ol type="1">
+<li><strong>Algorithm comparison</strong> (weighted, cross-validated, about 160 candidate variables): linear regression came out on top (median R² 0.66), ahead of LightGBM (0.65) and random forest (0.59). The simplest model was also the most accurate, and the only one I could serialize as a dictionary of coefficients.</li>
+<li><strong>Variable selection:</strong> Lasso with the penalty chosen to balance accuracy and parsimony, then <strong>stability selection</strong> over 50 bootstrap resamples, keeping variables chosen in at least 80% of them (29 variables).</li>
+<li><strong>Interactions:</strong> adding all pairwise interactions made the model <em>worse</em> (R² 58% vs 64%), a sign of overfitting or unstable selection, so I discarded them.</li>
+<li><strong>Five candidate models compared</strong> (100-fold weighted cross-validation):</li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Variables</th>
+<th>R²</th>
+<th>Median abs. error (log10)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base (household size and occupants)</td>
+<td>5</td>
+<td>0.29</td>
+<td>0.16</td>
+</tr>
+<tr class="even">
+<td><strong>Base + equipment (final model)</strong></td>
+<td><strong>9</strong></td>
+<td><strong>0.50</strong></td>
+<td><strong>0.13</strong></td>
+</tr>
+<tr class="odd">
+<td>Base + equipment + habits</td>
+<td>17</td>
+<td>0.62</td>
+<td>0.11</td>
+</tr>
+<tr class="even">
+<td>Main effects (Lasso)</td>
+<td>27</td>
+<td>0.64</td>
+<td>0.10</td>
+</tr>
+<tr class="odd">
+<td>Lasso with interactions</td>
+<td>18</td>
+<td>0.58</td>
+<td>0.11</td>
+</tr>
+</tbody>
+</table>
+<p>A median error of 0.13 in log10 units corresponds to roughly ±30% in kWh.</p>
+<p>I chose <strong>Base + equipment</strong> for the score because it compares a home with others of the same size, occupancy, region and technology, while leaving the usage habits out of the model so they show up in the residual. The “habits” model is more accurate, and I kept it as a byproduct.</p>
+</section>
+</section>
+<section id="the-chilean-model" class="level2">
+<h2 class="anchored" data-anchor-id="the-chilean-model">The Chilean model</h2>
+<p><strong>Same questionnaire, different data.</strong> I kept the same variables as the US model so the app can use one questionnaire for every country. The final Chilean model has 15 terms: the equipment and household variables plus quadratic terms for the climate variables and a few interactions (for example, air conditioning × cooling degree days). It uses total inhabitants instead of the adults/children split. Because of the quadratic and interaction terms, its coefficients are not individually interpretable as elasticities.</p>
+<p><strong>Result:</strong> R² of about 14% (cross-validated). The median error is similar to the US model’s.</p>
+<section id="probing-the-limit-of-the-data" class="level3">
+<h3 class="anchored" data-anchor-id="probing-the-limit-of-the-data">Probing the limit of the data</h3>
+<p>A 14% R² looked like a modeling failure, so I ran three experiments to find out whether it was:</p>
+<ol type="1">
+<li><strong>Other algorithms.</strong> Random forest and LightGBM with several hyperparameter sets, cross-validated, topped out around 0.17.</li>
+<li><strong>Consumption categories.</strong> I plotted, for each end use, the share of households that have it against its average consumption among those that do. The categories with the biggest impact (heating, air conditioning, pool, water heating) exist in only a few Chilean homes, while the ones present in every home (TV, lights, refrigerators) vary little. The main drivers of consumption are nearly constant across households.</li>
+<li><strong>The whole dataset.</strong> A random forest on every available variable (except the bill amount) reached R² 0.15 on test data, and about 0.25 on training data, no matter the hyperparameters.</li>
+</ol>
+<p>Conclusion: the best possible model for Chile would reach R² between 0.15 and 0.20. The limit is in the data, not in the model. Unlike the US, where I deliberately left out habit variables, in Chile the low R² isn’t a design choice.</p>
+<p>Possible causes: homogeneous homes in mild climates, using natural gas (not electricity) for space and water heating, and little spread of air conditioning in 2018 (Santiago being the exception).</p>
+</section>
+</section>
+<section id="the-category-models" class="level2">
+<h2 class="anchored" data-anchor-id="the-category-models">The category models</h2>
+<p>Both countries have logit models for the share of consumption of each end use. Each model is fitted only on households that use the appliance (a home without an electric water heater has no water-heating share to explain), so their R² reflects those households only. Including the zeros would be expected to raise it considerably. R² ranges from 15% to 68% (US) and from 17% to 82% (Chile).</p>
+</section>
+<section id="the-kpis" class="level2">
+<h2 class="anchored" data-anchor-id="the-kpis">The KPIs</h2>
+<p>Two complementary indicators come out of the models:</p>
+<ul>
+<li><strong>Consumption profile:</strong> whether the household’s <em>expected</em> consumption is low, medium or high compared with the national distribution (percentiles of national consumption). It answers “how much should a home like this use?”</li>
+<li><strong>Efficiency score:</strong> whether the household’s <em>actual</em> consumption is above or below what is expected for its profile.</li>
+</ul>
+<p>The score compares actual consumption with the consumption expected for households with the same characteristics, on the log scale, and uses the normal distribution to turn that gap into a percentile-like scale:</p>
+<pre><code>z     = (log(actual) − log(predicted)) / sd      # standardized residual, log scale
+q     = Φ(z)                                     # cumulative normal distribution
+score = 200 · (1 − q) − 100                      # from −100 (much higher than expected) to +100 (much lower than expected)</code></pre>
+<p>The residuals are approximately normal, which is what justifies using the normal distribution here.</p>
+<ul>
+<li><strong><code>score_eficiencia</code>:</strong> continuous scale from −100 to +100.</li>
+<li><strong><code>letra_eficiencia</code>:</strong> 11 bands, from G to A++, each band associated with a percentile of the population.</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Letter</th>
+<th>efficiency score</th>
+<th>Percentile</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A++</td>
+<td>80 to 100</td>
+<td>Top 10%</td>
+</tr>
+<tr class="even">
+<td>A+</td>
+<td>60 to 80</td>
+<td>Top 20 to 11%</td>
+</tr>
+<tr class="odd">
+<td>A</td>
+<td>40 to 60</td>
+<td>Top 30 to 21%</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>20 to 40</td>
+<td>Top 40 to 31%</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>-20 to 20</td>
+<td>Middle 40 to 60%</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>-40 to -20</td>
+<td>Bottom 40 to 31%</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>-60 to -80</td>
+<td>Bottom 30 to 21%</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>-80 to -60</td>
+<td>Bottom 20 to 11%</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>-100 to -80</td>
+<td>Bottom 10%</td>
+</tr>
+</tbody>
+</table>
+<p>A score of 0 means the household consumes exactly what is expected for its profile. Because the score is built from the distribution of residuals, it is a <strong>relative</strong> measure: it ranks a household against comparable ones, not against an absolute efficiency standard.</p>
+</section>
+<section id="how-it-was-integrated-into-the-app" class="level2">
+<h2 class="anchored" data-anchor-id="how-it-was-integrated-into-the-app">How it was integrated into the app</h2>
+<p>The models are designed for the <strong>US and Chile</strong>, with climate data at the state or province level for the latest available year. The coefficients and residual standard errors are saved as plain dictionaries, so the backend needs no modeling libraries to compute a score.</p>
+<p>For other countries the app uses <strong>borrowed models</strong>: the US model for Canada and the Chilean model for Latin America and the Caribbean, with climate data at the country level for the latest available year.</p>
+</section>
+<section id="limitations-and-what-i-would-improve" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-what-i-would-improve">Limitations and what I would improve</h2>
+<ul>
+<li><strong>The residual mixes habits with everything not in the model.</strong> Appliance age, home insulation and income also end up in the residual. Reading it as “habits” is a reasonable hypothesis, not a measurement.</li>
+<li><strong>The score is relative.</strong> Since it is based on the residual distribution, about half of households will always score below zero. And even more, a large house with high consumption with the right characteristic will be flagged as efficient while a small house with way lower consumption might be flagged as inefficient as households are compares against averages for their groups.</li>
+<li><strong>The Chilean score is weaker than the US one.</strong> With an R² of 14%, it mostly reflects a household’s position in the overall consumption distribution and less its comparison with similar homes. And because the Chilean consumption figures are survey estimates, not meter readings, the score compares a household with a modeled quantity.</li>
+<li><strong>Borrowed models are an extrapolation.</strong> Applying Chile’s coefficients to other countries in the region assumes a similar consumption structure. The right fix is to calibrate with data from each country.</li>
+<li><strong>Savings estimates come from common rules of thumb, not from the survey data.</strong> They are useful as orientation, but they are not estimated effects.</li>
+<li><strong>The score isn’t validated against an external ground truth.</strong> A next step would be to compare it against real energy audits or documented savings interventions.</li>
+</ul>
+</section>
+<section id="issues-found-when-harmonizing-the-chilean-variables" class="level2">
+<h2 class="anchored" data-anchor-id="issues-found-when-harmonizing-the-chilean-variables">Issues found when harmonizing the Chilean variables</h2>
+<p>The variables didn’t match exactly between the two datasets. Discrepancies and the solution adopted for each:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Problem</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inhabitants above and below 18</td>
+<td>The age groups of the two datasets didn’t match</td>
+<td>The 16-24 group was treated as adults (18-24) during harmonization. The final Chilean model uses total inhabitants instead</td>
+</tr>
+<tr class="even">
+<td>Bedrooms</td>
+<td>Absent in the Chilean dataset</td>
+<td>Used the US dataset to build a decision tree that estimates the number of bedrooms from the size of the home</td>
+</tr>
+<tr class="odd">
+<td>Heating degree days (HDD)</td>
+<td>Absent in the Chilean dataset</td>
+<td>The “thermal zone” variable is closely tied to HDD, since the zones were defined by it in 2000. Using 2018 data from the Chilean Meteorological Service (base 18 °C), I obtained the HDD of the most populated city in each zone and assigned it to the zone. A non-linear effect appeared, so I added a quadratic term</td>
+</tr>
+<tr class="even">
+<td>Cooling degree days (CDD)</td>
+<td>Absent in the Chilean dataset</td>
+<td>Same method as HDD</td>
+</tr>
+<tr class="odd">
+<td>Lights on more than 4 hours</td>
+<td>Only “lights per room” and “total hours of light per room” are available</td>
+<td>Rooms with less than 4 hours of light are discarded; the lights of each room are multiplied by their hours and divided by 4, and the smallest of these numbers is used</td>
+</tr>
+<tr class="even">
+<td>Water heater size</td>
+<td>Absent in the Chilean dataset</td>
+<td>Left out of the model</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="future-improvements" class="level2">
+<h2 class="anchored" data-anchor-id="future-improvements">Future improvements</h2>
+<p>Due to time constraints, the US analysis went deeper than Chile’s, and the two were done at different stages. A common model with a “country effect” would be a natural next step. For many countries, dataset for simular energy consumption surveys requiere to be specifically solicitated and approved, posing a natural delay into obtaining them.</p>
+</section>
+<section id="stack" class="level2">
+<h2 class="anchored" data-anchor-id="stack">Stack</h2>
+<p>Python · pandas · NumPy · statsmodels (weighted least squares) · scikit-learn · LightGBM · Flask · Docker · GitHub Actions</p>
+<p>The full analyses are in two notebooks: <a href="us-notebook.md">US</a> and <a href="chile-notebook.md">Chile</a>.</p>
+</section>
+<section id="running-it" class="level2">
+<h2 class="anchored" data-anchor-id="running-it">Running it</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/TheNaranjero/denj-energy-advisor.git</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> denj-energy-advisor</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> .env.example .env</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">--build</span>   <span class="co"># http://localhost:5000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The app works without any API key. The score and recommendations are computed deterministically.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
