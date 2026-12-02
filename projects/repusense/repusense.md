@@ -1,119 +1,139 @@
 # RepuSense: Crisis Reputation Radar
-
-A hackathon prototype that finds local businesses with online reputation problems and turns them into qualified sales leads, with a personalized first-contact email for each one.
-
+ 
+A full-stack web application (hackathon prototype, runs locally) that finds local businesses with online reputation problems and turns them into qualified sales leads, with a personalized first-contact email for each one.
+ 
 **No Country 2026 · Cohort S10-26 · Team 23**
-
+ 
 ![RepuSense cover](cover.png)
-
-**Demo video: [Demo video](https://youtu.be/BfxC47cSe7w)**
-
-**Github: [Github]()** <!--   LINK   --->
+ 
+**See the app in action:** [Demo video](https://youtu.be/BfxC47cSe7w)
+ 
+**Download the code:** [GitHub](https://github.com/TheNaranjero/RepuSense)
+ 
 ---
-
+ 
 ## The project in 30 seconds
-
-RepuSense scrapes business listings and customer reviews, filter them by user-defined criterias, uses Gemini to analyze the reviews and classifies the main problems business into a ser of predefine categories (price, delays, client attention, postsale, etc), and drafts an outreach email for every lead. 
-
+ 
+RepuSense scrapes business listings and customer reviews and filters them by user-defined criteria. It then uses Gemini to analyze the reviews and classify each business's main problems into a set of predefined categories (price, delays, customer service, after-sales support, and so on), and drafts an outreach email for every lead.
+ 
 **Stack:** Python (scraping) · NestJS + Prisma + PostgreSQL (backend) · React + Vite (frontend) · Google Gemini (AI)
-
+ 
 This was a team project. This README focuses on **the parts I built and led**.
-
+ 
 ---
-
+ 
 ## My contributions
-
+ 
 | Area | What I did |
 | --- | --- |
-|**Quality assurance** | Performed QA on all the scraping code of the project |
-| **Issue classification (LLM)** | Wrote the code that calls Gemini to classify each business's problems into a set of predefined categories, processed in batches to reduce token usage. Also tested agains a word frequency approach but the data set gathered was too small to gain enough accuracy. |
-|**Outreach emails (LLM)** | Wrote the code that calls Gemini to draft a personalized email for each detected lead, also batched to optimize token consumption |
-| **Team leadership** | Organized the team and supported teammates across the project. This was specially challenging due to difference in time zones, countries and schedules (as most participants also have full time jobs outside the hackathon) |
-
-While not applied to the final version I also gained experience in these areas:
-
+| **Quality assurance** | Performed QA on all the scraping code of the project |
+| **Issue classification (LLM)** | Wrote the code that calls Gemini to classify each business's problems into a set of predefined categories, processed in batches to reduce token usage |
+| **Outreach emails (LLM)** | Wrote the code that calls Gemini to draft a personalized email for each detected lead, also batched to optimize token consumption |
+| **Team leadership** | Organized the team and supported teammates across the project, despite different time zones, countries, and schedules (most participants also had full-time jobs outside the hackathon) |
+ 
+I also worked on two pieces that were not part of the final version:
+ 
 | Area | What I did |
 | --- | --- |
-|**Scraping** | Built an independent, fully functional scraping pipeline, developed in parallel to the one used by the app.  |
-|**KPI dashboard** | Built a dashboard with KPIs on the lead search. It was finished and ready to integrate, but did not make it into the final build due to time constraints. |
-
+| **Scraping** | Built an independent, fully functional scraping pipeline, developed in parallel to the one used by the app |
+| **KPI dashboard** | Built the charts and designed the KPIs for the lead search. Due to time constraints it did not make it into the final build |
+ 
 ---
-
+ 
 ### QA of the scraping code
-
-This was a first time for me, as I took very seriously the part of downloading each new version of the code, testing it and reading it. My main contribution here was that many filters happening after scrapping all the leads could be applied earlier, reducing the number of webpages visited. This might sound small but it is safe to say that more than 90% of the leads didn't make the filters, so this suggestion was already saving us 90% of the time.
-
+ 
+This was my first time doing QA. I took it seriously: I downloaded each new version of the code, tested it, and read it. My main contribution was noticing that many filters applied after scraping all the leads could be applied earlier, reducing the number of web pages visited. More than 90% of the leads did not pass the filters, so this change cut the number of pages visited by up to roughly 90%.
+ 
 ### Batched issue classification with Gemini
-
+ 
 Each business's reviews are classified into a fixed list of problem categories, so results are consistent and comparable across businesses. Instead of one API call per business, requests are grouped in batches, which cuts the number of tokens spent on repeated instructions.
-
+ 
 ```text
-Reviews of N businesses  ──►  one batched prompt  ──►  structured category per business
+Reviews of 20 businesses  ──►  one batched prompt  ──►  structured category per business
 ```
+ 
+Using AI to read, analyze, and classify text was new to me, and as a statistician I was cautious. I first tried a word-frequency approach and a TF-IDF matrix approach, and both reached only about 80% accuracy. Unless we could build a massive dataset (my own large search only produced 1,500 leads), the LLM approach was the better option. To validate it, I manually reviewed a random sample of 50 classifications made by the LLM, and all 50 were correct.
+ 
+<img src="reviews_problems.png" alt="Classified issues" width="50%">
 
-The use of AI to read, analyze and classify was new to me and as a statistician I was really prudent. But after using a wprd frequency approach and a CDF TF matrix approach for modeleing and finding a poor accuracy in my result, I decided that unless we could build a massive dataset (my own massive search only got 1500 leads) the LLM approach would be the better.
-
-<!-- 📸 SCREENSHOT: a lead detail view with detected categories next to the original reviews. This is the most important image of the README. -->
-![Classified issue](reviews_problems.png)
-
-A search of 100 different rubros, in 5 of the most populated cities in Latin America produced the initial data set: 1500 leads with 5 reviews each.
-An LLM model was used to classify them into Categories, and into subcategories. 
-These were given to the LLM as inputs as the analysis was ran again. Categories were merged or divided, and subcategories were used as a reference for what each category contained. This process repeated over and over until a stable and satisfactory list (for the analyst) was obtained. 
-Last, the "others" category was added.
-
-
-| Categoría | Qué abarca |
-|---|---|
-| atención al cliente | Trato del personal y canales de contacto. |
-| calidad | El producto o servicio recibido es deficiente. |
-| precios y cobros | Lo que se cobra es excesivo o incorrecto. |
-| demoras | El servicio o producto se recibe tarde o tras una espera excesiva. |
-| reembolsos y pagos | El establecimiento debe devolver o pagar dinero y no lo hace, o lo hace tarde. |
-| instalaciones | Estado, comodidad y equipamiento del local. |
-| disponibilidad | El cliente no puede acceder al servicio o producto. |
-| limpieza | Higiene del local, del personal o del servicio entregado. |
-| publicidad engañosa | Lo anunciado no coincide con la realidad. |
-| postventa | Problemas para resolver el producto o servicio después de la compra. |
-| negligencia | Errores o descuido que causan daño grave a la salud o integridad de personas o mascotas. |
-| seguridad | Robos, delincuencia y riesgos físicos para las personas o sus bienes. |
-| otros | Problemas que no encajan razonablemente en ninguna de las anteriores. |
-
-
-
-###  Personalized emails, also batched
-
+#### How were the categories designed?
+ 
+A search of 100 different business types in 5 of the most populated cities in Latin America produced the initial dataset: 1,500 leads with 5 reviews each.
+ 
+An LLM classified these reviews into categories and subcategories. Those results were then given back to the LLM as input and the analysis was run again. Categories were merged or split, and the subcategories were used as a reference for what each category contained. This process was repeated until the analyst (me) obtained a stable and satisfactory list. Finally, an "other" category was added to catch anything that did not align with the definition of any other category.
+ 
+| Category | Label used in the app | What it covers |
+| --- | --- | --- |
+| Customer service | atención al cliente | Staff treatment and contact channels |
+| Quality | calidad | The product or service received is deficient |
+| Pricing and charges | precios y cobros | What is charged is excessive or incorrect |
+| Delays | demoras | The service or product arrives late or after an excessive wait |
+| Refunds and payments | reembolsos y pagos | The business must return or pay money and does not, or does so late |
+| Facilities | instalaciones | Condition, comfort, and equipment of the premises |
+| Availability | disponibilidad | The customer cannot access the service or product |
+| Cleanliness | limpieza | Hygiene of the premises, the staff, or the service delivered |
+| Misleading advertising | publicidad engañosa | What was advertised does not match reality |
+| After-sales support | postventa | Problems resolving the product or service after purchase |
+| Negligence | negligencia | Errors or carelessness causing serious harm to the health or integrity of people or pets |
+| Safety and security | seguridad | Theft, crime, and physical risks to people or their belongings |
+| Other | otros | Problems that do not reasonably fit any of the above |
+ 
+### Personalized emails, also batched
+ 
 For every detected lead, Gemini drafts a first-contact email that mentions the business's actual problems. Sender, company, offer, call to action, tone, and signature are configurable through environment variables. Batching is applied here too.
-
-![email](email.png)
-
+ 
+<img src="email.png" alt="Generated email" width="50%">
 
 ### Team organization
-
-I coordinated the team's work and supported teammates across the project. This was specially challenging due to the different time zones and countries of each participants (working with up to 4 hours differences). Also, while my speciality is data and statistics, I was forced to learn about quality control, LLM, webscrapping, docker, database administration and back-end so I could understand the times and needs of each of the parts of the project.
-
-I designed a trello to visulize all tasks and our current progress, dividing them by field. Also, I made sure that each major task or entregable for each meeting to have an owner (while some general and minor tasks would be free for anyone to take it)
-![trello board](trello.png)
+ 
+I coordinated the team's work and supported teammates across the project. This was challenging because of the different time zones and countries of the participants (up to 4 hours of difference). Although my specialty is data and statistics, I learned the basics of quality control, LLMs, web scraping, Docker, database administration, and back-end development so I could understand the timing and needs of each part of the project.
+ 
+I designed a Trello board to visualize all tasks and our progress, divided by field. I also made sure that every major task or deliverable for each meeting had an owner, while general and minor tasks were open for anyone to take.
+ 
+<img src="trello.png" alt="Trello board" width="50%">
 
 ### Parallel scraping pipeline
+ 
+Since nobody on the team had much scraping experience, rather than building a single common version, each of us built our own and then we compared and merged the results. For me it was a learning experience: it gave me the knowledge to read and understand my teammate's code and to spot an optimization opportunity (filters applied after scraping instead of before), which we then fixed.
+ 
+The scraper accessing Google Maps and searching for "Bike repair shops" in the city of San Pedro, Argentina:
+ 
+<img src="webscrapper.png" alt="Scraper running" width="50%">
+### KPI dashboard (ready, not merged)
+ 
+I proposed several charts to simplify the search results. They are listed here from left to right as they appear in the dashboard:
+ 
+**Number of reviews.** Horizontal bar chart. The more reviews a business has, the better the lead.
+ 
+<img src="reviews.png" alt="Number of reviews" width="50%">
 
-I built a second scraper that worked independently from the one the app used, covering the same data. It served as a working alternative and a reference to compare against.
+**Rating.** Histogram of average ratings. By default, the search looks for ratings between 1.5 and 3.5.
+ 
+<img src="rating.png" alt="Rating histogram" width="50%">
 
-<!-- 📸 SCREENSHOT: your scraper running (terminal or notebook output), showing businesses/reviews being collected. -->
-![Scraper running](images/screenshot-scraper.png)
+**Percentage of negative reviews.** Histogram of the share of reviews with 1 or 2 stars out of 5.
+ 
+<img src="negative_reviews.png" alt="Negative reviews histogram" width="50%">
 
-> **Add here:** how many businesses/reviews it collected, and one sentence on what made it different (speed, robustness, structure).
+**Months since the last review.** Horizontal bar chart. The more recent the last review, the more up-to-date the information.
+ 
+<img src="months_since_last_review.png" alt="Months since last review" width="50%">
 
+**Contact channel.** Horizontal bar chart (email, phone, or social media). The project focuses on contacting by email, but other channels can be used.
+ 
+<img src="contact.png" alt="Contact channel" width="50%">
 
-###  KPI dashboard (ready, not merged)
+**Leads by country.** Map of the Americas, with countries colored according to the number of leads found.
+ 
+<img src="country.png" alt="Leads by country" width="50%">
 
-I built a dashboard with KPIs on the lead search. It was complete and ready for integration, but we could not merge it before the deadline. The dashboard displa
-
-<!-- 📸 SCREENSHOT: the dashboard, even from a local run or a separate branch. Include it with a short note that it was not part of the final build. -->
-![KPI dashboard](images/dashboard.png)
+**Most frequent words.** Word cloud of the most frequent words in the reviews.
+ 
+<img src="wordcloud.png" alt="Word cloud" width="50%">
 
 ---
-
+ 
 ## Skills used
-
-`Python` · `Web scraping` · `LLM integration (Gemini)` · `Prompt design` · `Batch processing` · `Token optimization` · `QA / testing` · `Data dashboards` · `Team leadership`
-
+ 
+`Python` · `Web scraping` · `LLM integration (Gemini)` · `Prompt design` · `Batch processing` · `Token optimization` · `Statistical modeling` · `NLP baselines (word frequency, TF-IDF)` · `QA / testing` · `Data dashboards` · `Project management (Trello)` · `Docker` · `Team leadership`
+ 

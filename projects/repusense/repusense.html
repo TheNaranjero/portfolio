@@ -1,300 +1,660 @@
 <!DOCTYPE html>
-        <html>
-        <head>
-            <meta charset="UTF-8">
-            <title>RepuSense&colon; Crisis Reputation Radar</title>
-            <style>
-/* From extension vscode.github */
-/*---------------------------------------------------------------------------------------------
- *  Copyright (c) Microsoft Corporation. All rights reserved.
- *  Licensed under the MIT License. See License.txt in the project root for license information.
- *--------------------------------------------------------------------------------------------*/
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
-.vscode-dark img[src$=\#gh-light-mode-only],
-.vscode-light img[src$=\#gh-dark-mode-only],
-.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
-.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
-	display: none;
-}
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
 
-</style>
-            
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>repusense</title>
 <style>
-            body {
-                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
-                font-size: 14px;
-                line-height: 1.6;
-            }
-        </style>
-        <style>
-.task-list-item {
-    list-style-type: none;
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
 }
-
-.task-list-item-checkbox {
-    margin-left: -20px;
-    vertical-align: middle;
-    pointer-events: none;
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
 }
 </style>
-<style>
-:root {
-  --color-note: #0969da;
-  --color-tip: #1a7f37;
-  --color-warning: #9a6700;
-  --color-severe: #bc4c00;
-  --color-caution: #d1242f;
-  --color-important: #8250df;
-}
 
-</style>
-<style>
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-note: #2f81f7;
-    --color-tip: #3fb950;
-    --color-warning: #d29922;
-    --color-severe: #db6d28;
-    --color-caution: #f85149;
-    --color-important: #a371f7;
-  }
-}
 
-</style>
-<style>
-.markdown-alert {
-  padding: 0.5rem 1rem;
-  margin-bottom: 16px;
-  color: inherit;
-  border-left: .25em solid #888;
-}
+<script src="repusense_files/libs/clipboard/clipboard.min.js"></script>
+<script src="repusense_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="repusense_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="repusense_files/libs/quarto-html/popper.min.js"></script>
+<script src="repusense_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="repusense_files/libs/quarto-html/anchor.min.js"></script>
+<link href="repusense_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="repusense_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="repusense_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="repusense_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="repusense_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
-.markdown-alert>:first-child {
-  margin-top: 0
-}
 
-.markdown-alert>:last-child {
-  margin-bottom: 0
-}
+</head>
 
-.markdown-alert .markdown-alert-title {
-  display: flex;
-  font-weight: 500;
-  align-items: center;
-  line-height: 1
-}
+<body class="fullcontent quarto-light">
 
-.markdown-alert .markdown-alert-title .octicon {
-  margin-right: 0.5rem;
-  display: inline-block;
-  overflow: visible !important;
-  vertical-align: text-bottom;
-  fill: currentColor;
-}
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
 
-.markdown-alert.markdown-alert-note {
-  border-left-color: var(--color-note);
-}
+<main class="content" id="quarto-document-content">
 
-.markdown-alert.markdown-alert-note .markdown-alert-title {
-  color: var(--color-note);
-}
 
-.markdown-alert.markdown-alert-important {
-  border-left-color: var(--color-important);
-}
 
-.markdown-alert.markdown-alert-important .markdown-alert-title {
-  color: var(--color-important);
-}
 
-.markdown-alert.markdown-alert-warning {
-  border-left-color: var(--color-warning);
-}
-
-.markdown-alert.markdown-alert-warning .markdown-alert-title {
-  color: var(--color-warning);
-}
-
-.markdown-alert.markdown-alert-tip {
-  border-left-color: var(--color-tip);
-}
-
-.markdown-alert.markdown-alert-tip .markdown-alert-title {
-  color: var(--color-tip);
-}
-
-.markdown-alert.markdown-alert-caution {
-  border-left-color: var(--color-caution);
-}
-
-.markdown-alert.markdown-alert-caution .markdown-alert-title {
-  color: var(--color-caution);
-}
-
-</style>
-        
-        </head>
-        <body class="vscode-body vscode-light">
-            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
-				<h1 id="repusense-crisis-reputation-radar">RepuSense: Crisis Reputation Radar</h1>
+<section id="repusense-crisis-reputation-radar" class="level1">
+<h1>RepuSense: Crisis Reputation Radar</h1>
 <p>A hackathon prototype that finds local businesses with online reputation problems and turns them into qualified sales leads, with a personalized first-contact email for each one.</p>
 <p><strong>No Country 2026 · Cohort S10-26 · Team 23</strong></p>
-<p><img src="cover.png" alt="RepuSense cover"></p>
-<p><strong>Demo video: <a href="https://youtu.be/BfxC47cSe7w">Demo video</a></strong></p>
-<h2 id="github-github------link------"><strong>Github: <a href="">Github</a></strong> &lt;!--   LINK   ---&gt;</h2>
-<h2 id="the-project-in-30-seconds">The project in 30 seconds</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="cover.png" class="img-fluid figure-img"></p>
+<figcaption>RepuSense cover</figcaption>
+</figure>
+</div>
+<p><strong>See the app in action: <a href="https://youtu.be/BfxC47cSe7w">Demo video</a></strong></p>
+<section id="download-the-code-github" class="level2">
+<h2 class="anchored" data-anchor-id="download-the-code-github"><strong>Download the code: <a href="https://github.com/TheNaranjero/RepuSense">Github</a></strong></h2>
+</section>
+<section id="the-project-in-30-seconds" class="level2">
+<h2 class="anchored" data-anchor-id="the-project-in-30-seconds">The project in 30 seconds</h2>
 <p>RepuSense scrapes business listings and customer reviews, filter them by user-defined criterias, uses Gemini to analyze the reviews and classifies the main problems business into a ser of predefine categories (price, delays, client attention, postsale, etc), and drafts an outreach email for every lead.</p>
 <p><strong>Stack:</strong> Python (scraping) · NestJS + Prisma + PostgreSQL (backend) · React + Vite (frontend) · Google Gemini (AI)</p>
 <p>This was a team project. This README focuses on <strong>the parts I built and led</strong>.</p>
 <hr>
-<h2 id="my-contributions">My contributions</h2>
-<table>
+</section>
+<section id="my-contributions" class="level2">
+<h2 class="anchored" data-anchor-id="my-contributions">My contributions</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Area</th>
 <th>What I did</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><strong>Quality assurance</strong></td>
 <td>Performed QA on all the scraping code of the project</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>Issue classification (LLM)</strong></td>
-<td>Wrote the code that calls Gemini to classify each business's problems into a set of predefined categories, processed in batches to reduce token usage. Also tested agains a word frequency approach but the data set gathered was too small to gain enough accuracy.</td>
+<td>Wrote the code that calls Gemini to classify each business’s problems into a set of predefined categories, processed in batches to reduce token usage.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><strong>Outreach emails (LLM)</strong></td>
 <td>Wrote the code that calls Gemini to draft a personalized email for each detected lead, also batched to optimize token consumption</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>Team leadership</strong></td>
 <td>Organized the team and supported teammates across the project. This was specially challenging due to difference in time zones, countries and schedules (as most participants also have full time jobs outside the hackathon)</td>
 </tr>
 </tbody>
 </table>
 <p>While not applied to the final version I also gained experience in these areas:</p>
-<table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Area</th>
 <th>What I did</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><strong>Scraping</strong></td>
 <td>Built an independent, fully functional scraping pipeline, developed in parallel to the one used by the app.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>KPI dashboard</strong></td>
-<td>Built a dashboard with KPIs on the lead search. It was finished and ready to integrate, but did not make it into the final build due to time constraints.</td>
+<td>Built a graphs and designed KPIs on the lead search. Due to time constraints it did not make it into the final build.</td>
 </tr>
 </tbody>
 </table>
 <hr>
-<h3 id="qa-of-the-scraping-code">QA of the scraping code</h3>
-<p>This was a first time for me, as I took very seriously the part of downloading each new version of the code, testing it and reading it. My main contribution here was that many filters happening after scrapping all the leads could be applied earlier, reducing the number of webpages visited. This might sound small but it is safe to say that more than 90% of the leads didn't make the filters, so this suggestion was already saving us 90% of the time.</p>
-<h3 id="batched-issue-classification-with-gemini">Batched issue classification with Gemini</h3>
-<p>Each business's reviews are classified into a fixed list of problem categories, so results are consistent and comparable across businesses. Instead of one API call per business, requests are grouped in batches, which cuts the number of tokens spent on repeated instructions.</p>
-<pre><code class="language-text">Reviews of N businesses  ──►  one batched prompt  ──►  structured category per business
-</code></pre>
-<p>The use of AI to read, analyze and classify was new to me and as a statistician I was really prudent. But after using a wprd frequency approach and a CDF TF matrix approach for modeleing and finding a poor accuracy in my result, I decided that unless we could build a massive dataset (my own massive search only got 1500 leads) the LLM approach would be the better.</p>
-<!-- 📸 SCREENSHOT: a lead detail view with detected categories next to the original reviews. This is the most important image of the README. -->
-<p><img src="reviews_problems.png" alt="Classified issue"></p>
-<p>A search of 100 different rubros, in 5 of the most populated cities in Latin America produced the initial data set: 1500 leads with 5 reviews each.
-An LLM model was used to classify them into Categories, and into subcategories.
-These were given to the LLM as inputs as the analysis was ran again. Categories were merged or divided, and subcategories were used as a reference for what each category contained. This process repeated over and over until a stable and satisfactory list (for the analyst) was obtained.
-Last, the &quot;others&quot; category was added.</p>
-<table>
+<section id="qa-of-the-scraping-code" class="level3">
+<h3 class="anchored" data-anchor-id="qa-of-the-scraping-code">QA of the scraping code</h3>
+<p>This was a first time for me, as I took very seriously the part of downloading each new version of the code, testing it and reading it. My main contribution here was that many filters happening after scrapping all the leads could be applied earlier, reducing the number of webpages visited. This might sound small but it is safe to say that more than 90% of the leads didn’t make the filters, so this suggestion was already saving us 90% of the time.</p>
+</section>
+<section id="batched-issue-classification-with-gemini" class="level3">
+<h3 class="anchored" data-anchor-id="batched-issue-classification-with-gemini">Batched issue classification with Gemini</h3>
+<p>Each business’s reviews are classified into a fixed list of problem categories, so results are consistent and comparable across businesses. Instead of one API call per business, requests are grouped in batches, which cuts the number of tokens spent on repeated instructions.</p>
+<pre class="text"><code>Reviews of 20 businesses  ──►  one batched prompt  ──►  structured category per business</code></pre>
+<p>The use of AI to read, analyze and classify was new to me and as a statistician I was really cautious. But after using a word frequency approach and a CDF TF matrix approach for modeleing and finding a poor accuracy in my result, I decided that unless we could build a massive dataset (my own massive search only got 1500 leads) the LLM approach would be the better.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="reviews_problems.png" class="img-fluid figure-img"></p>
+<figcaption>Classified issue</figcaption>
+</figure>
+</div>
+<section id="how-the-categories-were-designed" class="level4">
+<h4 class="anchored" data-anchor-id="how-the-categories-were-designed">How the categories were designed?</h4>
+<p>A search of 100 different rubros, in 5 of the most populated cities in Latin America produced the initial data set: 1500 leads with 5 reviews each. An LLM model was used to classify them into Categories, and into subcategories. These were given to the LLM as inputs as the analysis was ran again. Categories were merged or divided, and subcategories were used as a reference for what each category contained. This process repeated over and over until a stable and satisfactory list (for the analyst) was obtained. Last, the “others” category was added to englove anything that didn’t propertly align with the definition of each category.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Categoría</th>
 <th>Qué abarca</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>atención al cliente</td>
 <td>Trato del personal y canales de contacto.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>calidad</td>
 <td>El producto o servicio recibido es deficiente.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>precios y cobros</td>
 <td>Lo que se cobra es excesivo o incorrecto.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>demoras</td>
 <td>El servicio o producto se recibe tarde o tras una espera excesiva.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>reembolsos y pagos</td>
 <td>El establecimiento debe devolver o pagar dinero y no lo hace, o lo hace tarde.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>instalaciones</td>
 <td>Estado, comodidad y equipamiento del local.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>disponibilidad</td>
 <td>El cliente no puede acceder al servicio o producto.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>limpieza</td>
 <td>Higiene del local, del personal o del servicio entregado.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>publicidad engañosa</td>
 <td>Lo anunciado no coincide con la realidad.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>postventa</td>
 <td>Problemas para resolver el producto o servicio después de la compra.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>negligencia</td>
 <td>Errores o descuido que causan daño grave a la salud o integridad de personas o mascotas.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>seguridad</td>
 <td>Robos, delincuencia y riesgos físicos para las personas o sus bienes.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>otros</td>
 <td>Problemas que no encajan razonablemente en ninguna de las anteriores.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="personalized-emails-also-batched">Personalized emails, also batched</h3>
-<p>For every detected lead, Gemini drafts a first-contact email that mentions the business's actual problems. Sender, company, offer, call to action, tone, and signature are configurable through environment variables. Batching is applied here too.</p>
-<p><img src="email.png" alt="email"></p>
-<h3 id="team-organization">Team organization</h3>
-<p>I coordinated the team's work and supported teammates across the project. This was specially challenging due to the different time zones and countries of each participants (working with up to 4 hours differences). Also, while my speciality is data and statistics, I was forced to learn about quality control, LLM, webscrapping, docker, database administration and back-end so I could understand the times and needs of each of the parts of the project.</p>
-<p>I designed a trello to visulize all tasks and our current progress, dividing them by field. Also, I made sure that each major task or entregable for each meeting to have an owner (while some general and minor tasks would be free for anyone to take it)
-<img src="trello.png" alt="trello board"></p>
-<h3 id="parallel-scraping-pipeline">Parallel scraping pipeline</h3>
-<p>I built a second scraper that worked independently from the one the app used, covering the same data. It served as a working alternative and a reference to compare against.</p>
-<!-- 📸 SCREENSHOT: your scraper running (terminal or notebook output), showing businesses/reviews being collected. -->
-<p><img src="images/screenshot-scraper.png" alt="Scraper running"></p>
-<blockquote>
-<p><strong>Add here:</strong> how many businesses/reviews it collected, and one sentence on what made it different (speed, robustness, structure).</p>
-</blockquote>
-<h3 id="kpi-dashboard-ready-not-merged">KPI dashboard (ready, not merged)</h3>
-<p>I built a dashboard with KPIs on the lead search. It was complete and ready for integration, but we could not merge it before the deadline. The dashboard displa</p>
-<!-- 📸 SCREENSHOT: the dashboard, even from a local run or a separate branch. Include it with a short note that it was not part of the final build. -->
-<p><img src="images/dashboard.png" alt="KPI dashboard"></p>
-<hr>
-<h2 id="skills-used">Skills used</h2>
+</section>
+</section>
+<section id="personalized-emails-also-batched" class="level3">
+<h3 class="anchored" data-anchor-id="personalized-emails-also-batched">Personalized emails, also batched</h3>
+<p>For every detected lead, Gemini drafts a first-contact email that mentions the business’s actual problems. Sender, company, offer, call to action, tone, and signature are configurable through environment variables. Batching is applied here too.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="email.png" class="img-fluid figure-img"></p>
+<figcaption>email</figcaption>
+</figure>
+</div>
+</section>
+<section id="team-organization" class="level3">
+<h3 class="anchored" data-anchor-id="team-organization">Team organization</h3>
+<p>I coordinated the team’s work and supported teammates across the project. This was specially challenging due to the different time zones and countries of each participants (working with up to 4 hours differences). Also, while my speciality is data and statistics, I was forced to learn about quality control, LLM, webscrapping, docker, database administration and back-end so I could understand the times and needs of each of the parts of the project.</p>
+<p>I designed a trello to visulize all tasks and our current progress, dividing them by field. Also, I made sure that each major task or entregable for each meeting to have an owner (while some general and minor tasks would be free for anyone to take it) <img src="trello.png" class="img-fluid" alt="trello board"></p>
+</section>
+<section id="parallel-scraping-pipeline" class="level3">
+<h3 class="anchored" data-anchor-id="parallel-scraping-pipeline">Parallel scraping pipeline</h3>
+<p>This was perhaps an dubious decision. None of the team had much experience with scrapping so rather than build a single common version we decided to give each one a try and merge/compare our codes. I took this as a learning experience and it also gave me the knowledge to read and understand my partner’s code and allowed me to detect his mistake (filters applied too late) so we could optimize it</p>
+<p>The webscrapper accesing googlemaps and performing a search for “Bike repair shops” in the city “San Pedro”, in the country “Argentina”: <img src="webscrapper.png" class="img-fluid" alt="Scraper running"></p>
+</section>
+<section id="kpi-dashboard-ready-not-merged" class="level3">
+<h3 class="anchored" data-anchor-id="kpi-dashboard-ready-not-merged">KPI dashboard (ready, not merged)</h3>
+<p>Several were proposed to simplify the search results, from left to right we have horizontal bargraph with the number of reviews (the more reviews, the better a lead), histogram of rating (by default we searh for rating between 1.5 and 3.5), histogram of the percentage of negative reviws (1 or 2 stars out of 5), horizontal bargraph with the months since last reviews (the most recent the review the more updated the information), horizonatl bargraph with the contact chanel (email, phone or social media, our project focuses con contacting with email but other channel can be used), a map of america, with the countries colored according to the number of leads finded and a wordcloud showing google’s key words.</p>
+</section>
+</section>
+<section id="alt-textalt-text-alt-text-alt-text-alt-text-alt-text-alt-text" class="level2">
+<h2 class="anchored" data-anchor-id="alt-textalt-text-alt-text-alt-text-alt-text-alt-text-alt-text"><img src="reviews.png" class="img-fluid" alt="alt text"><a href="rating.png">alt text</a> <img src="negative_reviews.png" class="img-fluid" alt="alt text"> ! <img src="months_since_last_review.png" class="img-fluid" alt="alt text"> <img src="contact.png" class="img-fluid" alt="alt text"> <img src="country.png" class="img-fluid" alt="alt text"> <img src="wordcloud.png" class="img-fluid" alt="alt text"></h2>
+</section>
+<section id="skills-used" class="level2">
+<h2 class="anchored" data-anchor-id="skills-used">Skills used</h2>
 <p><code>Python</code> · <code>Web scraping</code> · <code>LLM integration (Gemini)</code> · <code>Prompt design</code> · <code>Batch processing</code> · <code>Token optimization</code> · <code>QA / testing</code> · <code>Data dashboards</code> · <code>Team leadership</code></p>
+</section>
+</section>
 
-            
-            
-        </body>
-        </html>
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
