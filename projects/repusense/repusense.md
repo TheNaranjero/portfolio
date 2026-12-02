@@ -4,13 +4,13 @@ A full-stack web application (hackathon prototype, runs locally) that finds loca
  
 **No Country 2026 · Cohort S10-26 · Team 23**
  
-![RepuSense cover](cover.png)
- 
+<img src="cover.png" alt="RepuSense cover" width="50%">
+
 **See the app in action:** [Demo video](https://youtu.be/BfxC47cSe7w)
  
 **Download the code:** [GitHub](https://github.com/TheNaranjero/RepuSense)
  
----
+
  
 ## The project in 30 seconds
  
@@ -82,7 +82,7 @@ An LLM classified these reviews into categories and subcategories. Those results
  
 For every detected lead, Gemini drafts a first-contact email that mentions the business's actual problems. Sender, company, offer, call to action, tone, and signature are configurable through environment variables. Batching is applied here too.
  
-<img src="email.png" alt="Generated email" width="50%">
+<img src="email.png" alt="Generated email" width="30%">
 
 ### Team organization
  
@@ -99,37 +99,38 @@ Since nobody on the team had much scraping experience, rather than building a si
 The scraper accessing Google Maps and searching for "Bike repair shops" in the city of San Pedro, Argentina:
  
 <img src="webscrapper.png" alt="Scraper running" width="50%">
+
 ### KPI dashboard (ready, not merged)
  
 I proposed several charts to simplify the search results. They are listed here from left to right as they appear in the dashboard:
  
 **Number of reviews.** Horizontal bar chart. The more reviews a business has, the better the lead.
  
-<img src="reviews.png" alt="Number of reviews" width="50%">
+<img src="reviews.png" alt="Number of reviews" width="30%">
 
 **Rating.** Histogram of average ratings. By default, the search looks for ratings between 1.5 and 3.5.
  
-<img src="rating.png" alt="Rating histogram" width="50%">
+<img src="rating.png" alt="Rating histogram" width="30%">
 
 **Percentage of negative reviews.** Histogram of the share of reviews with 1 or 2 stars out of 5.
  
-<img src="negative_reviews.png" alt="Negative reviews histogram" width="50%">
+<img src="negative_reviews.png" alt="Negative reviews histogram" width="30%">
 
 **Months since the last review.** Horizontal bar chart. The more recent the last review, the more up-to-date the information.
  
-<img src="months_since_last_review.png" alt="Months since last review" width="50%">
+<img src="months_since_last_review.png" alt="Months since last review" width="30%">
 
 **Contact channel.** Horizontal bar chart (email, phone, or social media). The project focuses on contacting by email, but other channels can be used.
  
-<img src="contact.png" alt="Contact channel" width="50%">
+<img src="contact.png" alt="Contact channel" width="30%">
 
 **Leads by country.** Map of the Americas, with countries colored according to the number of leads found.
  
-<img src="country.png" alt="Leads by country" width="50%">
+<img src="country.png" alt="Leads by country" width="30%">
 
 **Most frequent words.** Word cloud of the most frequent words in the reviews.
  
-<img src="wordcloud.png" alt="Word cloud" width="50%">
+<img src="wordcloud.png" alt="Word cloud" width="30%">
 
 ---
  

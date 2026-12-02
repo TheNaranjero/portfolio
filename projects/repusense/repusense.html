@@ -142,10 +142,9 @@
 				<h1 id="repusense-crisis-reputation-radar">RepuSense: Crisis Reputation Radar</h1>
 <p>A full-stack web application (hackathon prototype, runs locally) that finds local businesses with online reputation problems and turns them into qualified sales leads, with a personalized first-contact email for each one.</p>
 <p><strong>No Country 2026 · Cohort S10-26 · Team 23</strong></p>
-<p><img src="cover.png" alt="RepuSense cover"></p>
+<img src="cover.png" alt="RepuSense cover" width="50%">
 <p><strong>See the app in action:</strong> <a href="https://youtu.be/BfxC47cSe7w">Demo video</a></p>
 <p><strong>Download the code:</strong> <a href="https://github.com/TheNaranjero/RepuSense">GitHub</a></p>
-<hr>
 <h2 id="the-project-in-30-seconds">The project in 30 seconds</h2>
 <p>RepuSense scrapes business listings and customer reviews and filters them by user-defined criteria. It then uses Gemini to analyze the reviews and classify each business's main problems into a set of predefined categories (price, delays, customer service, after-sales support, and so on), and drafts an outreach email for every lead.</p>
 <p><strong>Stack:</strong> Python (scraping) · NestJS + Prisma + PostgreSQL (backend) · React + Vite (frontend) · Google Gemini (AI)</p>
@@ -287,7 +286,7 @@
 </table>
 <h3 id="personalized-emails-also-batched">Personalized emails, also batched</h3>
 <p>For every detected lead, Gemini drafts a first-contact email that mentions the business's actual problems. Sender, company, offer, call to action, tone, and signature are configurable through environment variables. Batching is applied here too.</p>
-<img src="email.png" alt="Generated email" width="50%">
+<img src="email.png" alt="Generated email" width="30%">
 <h3 id="team-organization">Team organization</h3>
 <p>I coordinated the team's work and supported teammates across the project. This was challenging because of the different time zones and countries of the participants (up to 4 hours of difference). Although my specialty is data and statistics, I learned the basics of quality control, LLMs, web scraping, Docker, database administration, and back-end development so I could understand the timing and needs of each part of the project.</p>
 <p>I designed a Trello board to visualize all tasks and our progress, divided by field. I also made sure that every major task or deliverable for each meeting had an owner, while general and minor tasks were open for anyone to take.</p>
@@ -296,22 +295,22 @@
 <p>Since nobody on the team had much scraping experience, rather than building a single common version, each of us built our own and then we compared and merged the results. For me it was a learning experience: it gave me the knowledge to read and understand my teammate's code and to spot an optimization opportunity (filters applied after scraping instead of before), which we then fixed.</p>
 <p>The scraper accessing Google Maps and searching for &quot;Bike repair shops&quot; in the city of San Pedro, Argentina:</p>
 <img src="webscrapper.png" alt="Scraper running" width="50%">
-### KPI dashboard (ready, not merged)
+<h3 id="kpi-dashboard-ready-not-merged">KPI dashboard (ready, not merged)</h3>
 <p>I proposed several charts to simplify the search results. They are listed here from left to right as they appear in the dashboard:</p>
 <p><strong>Number of reviews.</strong> Horizontal bar chart. The more reviews a business has, the better the lead.</p>
-<img src="reviews.png" alt="Number of reviews" width="50%">
+<img src="reviews.png" alt="Number of reviews" width="30%">
 <p><strong>Rating.</strong> Histogram of average ratings. By default, the search looks for ratings between 1.5 and 3.5.</p>
-<img src="rating.png" alt="Rating histogram" width="50%">
+<img src="rating.png" alt="Rating histogram" width="30%">
 <p><strong>Percentage of negative reviews.</strong> Histogram of the share of reviews with 1 or 2 stars out of 5.</p>
-<img src="negative_reviews.png" alt="Negative reviews histogram" width="50%">
+<img src="negative_reviews.png" alt="Negative reviews histogram" width="30%">
 <p><strong>Months since the last review.</strong> Horizontal bar chart. The more recent the last review, the more up-to-date the information.</p>
-<img src="months_since_last_review.png" alt="Months since last review" width="50%">
+<img src="months_since_last_review.png" alt="Months since last review" width="30%">
 <p><strong>Contact channel.</strong> Horizontal bar chart (email, phone, or social media). The project focuses on contacting by email, but other channels can be used.</p>
-<img src="contact.png" alt="Contact channel" width="50%">
+<img src="contact.png" alt="Contact channel" width="30%">
 <p><strong>Leads by country.</strong> Map of the Americas, with countries colored according to the number of leads found.</p>
-<img src="country.png" alt="Leads by country" width="50%">
+<img src="country.png" alt="Leads by country" width="30%">
 <p><strong>Most frequent words.</strong> Word cloud of the most frequent words in the reviews.</p>
-<img src="wordcloud.png" alt="Word cloud" width="50%">
+<img src="wordcloud.png" alt="Word cloud" width="30%">
 <hr>
 <h2 id="skills-used">Skills used</h2>
 <p><code>Python</code> · <code>Web scraping</code> · <code>LLM integration (Gemini)</code> · <code>Prompt design</code> · <code>Batch processing</code> · <code>Token optimization</code> · <code>Statistical modeling</code> · <code>NLP baselines (word frequency, TF-IDF)</code> · <code>QA / testing</code> · <code>Data dashboards</code> · <code>Project management (Trello)</code> · <code>Docker</code> · <code>Team leadership</code></p>
